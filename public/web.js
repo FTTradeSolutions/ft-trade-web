@@ -71,8 +71,11 @@ vec4 pan(vec2 q){return vec4(q.x/R.x*2.-1.,1.-q.y/R.y*2.,0.,1.);}`;
 if(gl){
  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
  const prog=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);return p};
+ // Átomos de color de la portada: esferas de distinto tamaño, con un punto de luz que centellea
+ const fragV=`precision mediump float;varying vec4 c;varying vec2 z;void main(){vec2 u=gl_PointCoord-.5;float d=length(u);
+  float s=smoothstep(.24,.0,length(u+vec2(.14,.15)));vec3 k=c.rgb*(1.-z.x*.3*smoothstep(.12,.5,d))+z.x*s*(.42+.58*z.y);gl_FragColor=vec4(k,c.a*smoothstep(.5,.36,d));}`;
  const frag=`precision mediump float;varying vec4 c;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(c.rgb,c.a*smoothstep(.5,.32,d));}`;
- pr=prog(COM+`attribute vec4 a;attribute vec4 b;attribute vec4 r;varying vec4 c;uniform float O;
+ pr=prog(COM+`attribute vec4 a;attribute vec4 b;attribute vec4 r;varying vec4 c;varying vec2 z;uniform float O;
  void main(){
   float m1=smoothstep(0.,1.,clamp(P*1.7-r.x*.7,0.,1.)),m2=smoothstep(0.,1.,clamp((P-1.)*1.7-r.x*.7,0.,1.));
   vec2 A=G.xy+(vec2(a.x,a.y)-vec2(.5,.31))*G.z+vec2(sin(T*.9+r.y*6.3),cos(T*.7+r.z*6.3))*.7*D;
@@ -86,12 +89,13 @@ if(gl){
   p+=v*vec2(sin(r.y*20.+T*.3),cos(r.z*20.))*M.z*.28;
   gl_Position=pan(p);
   float w=m1*(1.-m2),fr=smoothstep(-.12,.35,s.z);
-  gl_PointSize=D*mix(mix(b.w>.5?2.7:2.1,2.7+.8*fr,m1),2.7,m2)*(R.x/D<861.?.82:1.);
+  gl_PointSize=D*mix(mix(b.w>.5?2.5+3.6*r.w*r.w:1.95,2.7+.8*fr,m1),2.7,m2)*(R.x/D<861.?.82:1.);
   vec3 cr=vec3(.961,.945,.91),ti=vec3(.059,.09,.133);
-  vec3 co=b.w>.5?mix(b.rgb,b.rgb*1.25+.12,O):mix(ti,cr,O);
+  z=vec2(b.w>.5?1.-m1:0.,pow(.5+.5*sin(T*(1.1+r.z*1.7)+r.y*6.3),5.));
+  vec3 vi=b.rgb*(.86+.34*r.x);vec3 co=b.w>.5?mix(vi,vi*1.12+.08,O):mix(ti,cr,O);
   float z5=r.y;vec3 cz=z5<.2?vec3(.2,.286,.353):z5<.4?vec3(.604,.286,.212):z5<.6?vec3(.431,.184,.169):z5<.8?ti:vec3(.337,.345,.22);
   co=mix(co,cz,smoothstep(.35,.9,m2));
-  c=vec4(co,e*mix(b.w>.5?.8:.92,mix(.07,.95,fr),w));}`,frag);
+  c=vec4(co,e*mix(b.w>.5?.96:.92,mix(.07,.95,fr),w));}`,fragV);
  pa=prog(COM+`attribute vec3 s;attribute vec4 i;varying vec4 c;uniform float V;
  void main(){vec3 q=gira(s);gl_Position=pan(M.xy+vec2(q.x,-q.y)*M.z);
   float f=fract(T*.13*(.7+i.y*.5)+i.y*7.),h=i.z>.5?1.-i.x:i.x,d=f*1.35-h,l=smoothstep(.3,0.,d)*step(0.,d);
@@ -137,7 +141,7 @@ if(gl){
   FO=PICTOS.map(P=>{const tr=muestra(()=>{cx.strokeStyle='#F5F1E8';cx.lineWidth=2;for(const x of P)if(x.l)cx.stroke(new Path2D(x.l))},NT).map(o=>[...o,.05,240]);
    const ma=muestra(()=>{for(const x of P)if(x.f){cx.fillStyle=x.c;cx.save();cx.clip(new Path2D(x.f));if(x.o<.5){for(let i=0;i<AW*AH*x.o*.5;i++)cx.fillRect(680+az()*AW,10+az()*AH,1,1)}else cx.fill(new Path2D(x.f));cx.restore()}},N-tr.length).map(o=>[...o,-.07+az()*.05,214]);
    return sube([...tr,...ma])});
-  const u=new Uint16Array(f16.buffer),lg=[];for(let i=0;i<N;i++){const fi=f8[i*4+3]>127,k=c=>fi?Math.min(255,f8[i*4+c]*1.3+72):[245,241,232][c];lg.push([u[i*4]/65535*.92-.46,(u[i*4+1]/65535-.31)*.92,k(0),k(1),k(2),fi?-.06:.05,fi?214:240])}
+  const u=new Uint16Array(f16.buffer),lg=[];for(let i=0;i<N;i++){const fi=f8[i*4+3]>127,k=c=>fi?Math.min(255,f8[i*4+c]*1.08+34):[245,241,232][c];lg.push([u[i*4]/65535*.92-.46,(u[i*4+1]/65535-.31)*.92,k(0),k(1),k(2),fi?-.06:.05,fi?214:240])}
   FO.splice(1,0,sube(lg));}
  gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
  for(const p of[pr,pa,ps]){p.u={};const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const x=gl.getActiveUniform(p,i).name;p.u[x]=gl.getUniformLocation(p,x)}(p.b||[]).forEach(b=>b[1]=gl.getAttribLocation(p,b[1]))}
