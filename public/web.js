@@ -65,8 +65,8 @@ $('#idi').onchange=e=>idioma(e.target.value);
 const cv=$('#lienzo'),gl=cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false});
 let pr,pa,ps,FO=[],W=1,H=1,D=1,chico=false,nA=0;
 const N=PUNTOS.n;
-const COM=`precision highp float;uniform float P,T,D,H1;uniform vec2 R;uniform vec3 G,M,K;uniform float LON;
-vec3 gira(vec3 s){float c=cos(LON),n=sin(LON);s=vec3(s.x*c-s.z*n,s.y,s.x*n+s.z*c);float a=.42,e=cos(a),f=sin(a);return vec3(s.x,s.y*e-s.z*f,s.y*f+s.z*e);}
+const COM=`precision highp float;uniform float P,T,D,H1;uniform vec2 R;uniform vec3 G,M,K;uniform float LON,INC;
+vec3 gira(vec3 s){float c=cos(LON),n=sin(LON);s=vec3(s.x*c-s.z*n,s.y,s.x*n+s.z*c);float a=INC,e=cos(a),f=sin(a);return vec3(s.x,s.y*e-s.z*f,s.y*f+s.z*e);}
 vec4 pan(vec2 q){return vec4(q.x/R.x*2.-1.,1.-q.y/R.y*2.,0.,1.);}`;
 if(gl){
  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
@@ -75,7 +75,7 @@ if(gl){
  const fragV=`precision mediump float;varying vec4 c;varying vec2 z;void main(){vec2 u=gl_PointCoord-.5;float d=length(u);
   float s=smoothstep(.24,.0,length(u+vec2(.14,.15)));vec3 k=c.rgb*(1.-z.x*.3*smoothstep(.12,.5,d))+z.x*s*(.42+.58*z.y);gl_FragColor=vec4(k,c.a*smoothstep(.5,.36,d));}`;
  const frag=`precision mediump float;varying vec4 c;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(c.rgb,c.a*smoothstep(.5,.32,d));}`;
- pr=prog(COM+`attribute vec4 a;attribute vec4 b;attribute vec4 r;varying vec4 c;varying vec2 z;uniform float O;uniform vec2 X;uniform vec3 F;
+ pr=prog(COM+`attribute vec4 a;attribute vec4 b;attribute vec4 r;varying vec4 c;varying vec2 z;uniform float O;uniform vec2 X;
  void main(){
   float m1=smoothstep(0.,1.,clamp(P*1.7-r.x*.7,0.,1.)),m2=smoothstep(0.,1.,clamp((P-1.)*1.7-r.x*.7,0.,1.));
   // balanceo propio, de lado a lado, con algo de volumen
@@ -90,7 +90,6 @@ if(gl){
   vec2 p=mix(mix(A,B,m1),Z,m2);
   float v=sin(m1*3.14159)*(1.-m2)+sin(m2*3.14159);
   p+=v*vec2(sin(r.y*20.+T*.3),cos(r.z*20.))*M.z*.28;
-  vec2 fd=p-F.xy;float fl=length(fd)+.001,fr2=min(R.x,R.y)*.17;p+=fd/fl*F.z*fr2*.55*exp(-fl*fl/(fr2*fr2));
   gl_Position=pan(p);
   float w=m1*(1.-m2),fr=smoothstep(-.12,.35,s.z);
   gl_PointSize=D*mix(mix(b.w>.5?1.55+1.25*r.w*r.w:1.7,2.1+.6*fr,m1),2.1,m2)*(R.x/D<861.?.82:1.);
@@ -119,7 +118,7 @@ if(gl){
  sa.push(...O);ia.push(0,0,0,1);nA=sa.length/3;
  pa.b=[[buf(new Float32Array(sa)),'s',3,gl.FLOAT,false],[buf(new Float32Array(ia)),'i',4,gl.FLOAT,false]];
  // Servicios: los átomos del infinito siguen viaje y forman cada pictograma
- ps=prog(`precision highp float;uniform float Q,T,D,Z;uniform vec2 R,X;uniform vec3 K,C,F;attribute vec4 r,a,b,e,h;varying vec4 c;
+ ps=prog(`precision highp float;uniform float Q,T,D,Z;uniform vec2 R,X;uniform vec3 K,C;attribute vec4 r,a,b,e,h;varying vec4 c;
  vec2 S(vec4 q){float n=sin(T*.5)*.2+X.x*.35,k=cos(T*.27)*.05+X.y*.22;float x=q.x*cos(n)+q.z*sin(n),z=q.z*cos(n)-q.x*sin(n);float y=q.y*cos(k)-z*sin(k);return C.xy+vec2(x,y)*(1.+z*.35)*C.z;}
  void main(){
   float m=smoothstep(0.,1.,clamp(Q*1.7-r.x*.7,0.,1.)),v=sin(m*3.14159);
@@ -130,7 +129,6 @@ if(gl){
   p+=vec2(sin(T*.8+r.y*6.3),cos(T*.6+r.z*6.3))*.8*D;
   float pol=step(.93,r.w),en=mix(1.,m,Z);
   vec2 U=vec2(fract(r.x*7.3+T*.004*(r.z+.3)),fract(r.y*5.1-T*.006*(r.x+.3)))*R;p=mix(p,U,pol*en);
-  vec2 fd=p-F.xy;float fl=length(fd)+.001,f2=min(R.x,R.y)*.17;p+=fd/fl*F.z*f2*.55*exp(-fl*fl/(f2*f2));
   gl_Position=vec4(p.x/R.x*2.-1.,1.-p.y/R.y*2.,0.,1.);
   vec3 ti=vec3(.059,.09,.133),cz=r.y<.2?vec3(.2,.286,.353):r.y<.4?vec3(.604,.286,.212):r.y<.6?vec3(.431,.184,.169):r.y<.8?ti:vec3(.337,.345,.22);
   vec4 ini=mix(e,vec4(cz,.9),Z),co=mix(ini,h,smoothstep(.0,.8,m));
@@ -153,10 +151,10 @@ if(gl){
 }else{cv.style.cssText='background:url(/img/logo.png) right 6% center/44% auto no-repeat'}
 let g,m,k3,art,rat=[0,0],rs=[0,0];
 addEventListener('pointermove',e=>{if(e.pointerType=='mouse')rat=[e.clientX/innerWidth-.5,e.clientY/innerHeight-.5]});
-// Con el dedo: la figura gira, el globo rueda y los átomos se apartan. El scroll no se toca.
-let ded=[0,0],toca=0,fz=0,gl0=0,giro=0;const dedo=e=>{const t=e.touches[0];ded=[t.clientX,t.clientY];return t};
-$('#esc').addEventListener('touchstart',e=>{const t=dedo(e);toca=1;gl0=t.clientX},{passive:true});
-$('#esc').addEventListener('touchmove',e=>{const t=dedo(e),dx=(t.clientX-gl0)/innerWidth;gl0=t.clientX;rat=[lim(rat[0]+dx*2.6,-1.3,1.3),lim(ded[1]/innerHeight-.35,-.3,.3)];giro+=dx*2.4},{passive:true});
+// Con el dedo: la figura se inclina a los lados y arriba y abajo, y el globo rueda. El scroll no se toca.
+let toca=0,ult=[0,0],giro=0;
+$('#esc').addEventListener('touchstart',e=>{const t=e.touches[0];toca=1;ult=[t.clientX,t.clientY]},{passive:true});
+$('#esc').addEventListener('touchmove',e=>{const t=e.touches[0],dx=(t.clientX-ult[0])/innerWidth,dy=(t.clientY-ult[1])/innerHeight;ult=[t.clientX,t.clientY];rat=[lim(rat[0]+dx*2.6,-1.3,1.3),lim(rat[1]+dy*4,-1.4,1.4)];giro+=dx*2.4},{passive:true});
 for(const n of['touchend','touchcancel'])$('#esc').addEventListener(n,()=>{toca=0;rat=[0,0]},{passive:true});
 function medir(){$('#servicios').style.top=paso()*4.1+80+'px';W=$('#esc').clientWidth;H=$('#esc').clientHeight;chico=H>W&&W<=1100;D=Math.min(devicePixelRatio||1,2);if(cv.width!=Math.floor(W*D)||cv.height!=Math.floor(H*D)){cv.width=W*D;cv.height=H*D}
  if(chico){g=[W/2,H*(H<700?.25:.29),Math.min(W*.9,H*(H<700?.47:.6))];m=[W/2,H*.31,Math.min(W*.46,H*.27)];k3=[W/2,H*.3,Math.min(W*.36,H*.3)]}
@@ -165,10 +163,10 @@ function medir(){$('#servicios').style.top=paso()*4.1+80+'px';W=$('#esc').client
  if(!chico&&document.documentElement.dir=='rtl')for(const a of[g,m,k3,art])a[0]=W-a[0];
  const pon=(e,s)=>{e.style.left=k3[0]+s*k3[2]*.62+'px';e.style.top=k3[1]+k3[2]*.66+'px'};pon($('#la'),-1);pon($('#lb'),1);}
 const usar=(p,t,P,o,e,lon)=>{gl.useProgram(p);p.b.forEach(([b,l,n,ty,no])=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,ty,no,0,0)});
- const x=p.u,s=v=>v.map(q=>q*D);gl.uniform1f(x.P,P);gl.uniform1f(x.T,t);gl.uniform1f(x.D,D);gl.uniform1f(x.H1,e);gl.uniform1f(x.O,o);gl.uniform1f(x.LON,lon);if(x.X)gl.uniform2f(x.X,rs[0],rs[1]);if(x.F)gl.uniform3f(x.F,ded[0]*D,ded[1]*D,fz);gl.uniform2f(x.R,cv.width,cv.height);gl.uniform3fv(x.G,s(g));gl.uniform3fv(x.M,s(m));gl.uniform3fv(x.K,s(k3))};
+ const x=p.u,s=v=>v.map(q=>q*D);gl.uniform1f(x.P,P);gl.uniform1f(x.T,t);gl.uniform1f(x.D,D);gl.uniform1f(x.H1,e);gl.uniform1f(x.O,o);gl.uniform1f(x.LON,lon);if(x.X)gl.uniform2f(x.X,rs[0],rs[1]);if(x.INC)gl.uniform1f(x.INC,.42+rs[1]*.55);gl.uniform2f(x.R,cv.width,cv.height);gl.uniform3fv(x.G,s(g));gl.uniform3fv(x.M,s(m));gl.uniform3fv(x.K,s(k3))};
 const atrib=(n,b,ty,no)=>{const l=gl.getAttribLocation(ps,n);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,4,ty,no,0,0)};
 const usarS=(t,k,q)=>{gl.useProgram(ps);const x=ps.u,A=FO[Math.max(0,k-1)],B=FO[k];atrib('r',ps.r,gl.FLOAT,false);atrib('a',A[0],gl.FLOAT,false);atrib('e',A[1],gl.UNSIGNED_BYTE,true);atrib('b',B[0],gl.FLOAT,false);atrib('h',B[1],gl.UNSIGNED_BYTE,true);
- gl.uniform1f(x.Q,q);gl.uniform1f(x.T,t);gl.uniform1f(x.D,D);gl.uniform1f(x.Z,k?0:1);gl.uniform2f(x.R,cv.width,cv.height);gl.uniform2f(x.X,rs[0],rs[1]);gl.uniform3f(x.F,ded[0]*D,ded[1]*D,fz);gl.uniform3fv(x.K,k3.map(v=>v*D));gl.uniform3fv(x.C,art.map(v=>v*D))};
+ gl.uniform1f(x.Q,q);gl.uniform1f(x.T,t);gl.uniform1f(x.D,D);gl.uniform1f(x.Z,k?0:1);gl.uniform2f(x.R,cv.width,cv.height);gl.uniform2f(x.X,rs[0],rs[1]);gl.uniform3fv(x.K,k3.map(v=>v*D));gl.uniform3fv(x.C,art.map(v=>v*D))};
 // Fondos oscuros, uno por paso
 const FON=[[15,23,34],[21,24,15],[30,19,16],[31,15,18],[12,20,32],[20,24,14],[14,27,36]],NS=FON.length;
 const paso=()=>($('#inicio').offsetHeight-innerHeight)/10.95;
@@ -190,7 +188,7 @@ function pinta(t){
   const gu=$('#guia'),gv=suave(2.6,2.95,P);gu.style.opacity=gv;gu.style.visibility=gv>.02?'visible':'hidden';[...gu.children].forEach((b,j)=>{b.style.setProperty('--p',lim(P-2-j));b.setAttribute('aria-current',Math.round(P)==j+3)});
   if(gl){gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
    const T=quieto?1:t,e=quieto?1:lim((t-.15)/2.6),lon=-(-10+Math.sin(T*.13-1)*62)*Math.PI/180+giro;
-   rs=rs.map((v,i)=>v+(rat[i]-v)*(toca?.16:.05));fz+=(toca-fz)*(toca?.18:.07);if(!toca)giro*=.992;
+   rs=rs.map((v,i)=>v+(rat[i]-v)*(toca?.16:.05));if(!toca)giro*=.992;
    if(P>2.0005){usarS(T,kp,qp);gl.drawArrays(gl.POINTS,0,N)}else{usar(pr,T,P,os,e,-lon);gl.drawArrays(gl.POINTS,0,N)}
    const V=suave(.85,1,P)*(1-suave(1.02,1.2,P));if(V>.01){usar(pa,T,P,os,e,-lon);gl.uniform1f(pa.u.V,V);gl.drawArrays(gl.POINTS,0,nA)}}}
  // pregunta palabra a palabra
