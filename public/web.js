@@ -156,7 +156,7 @@ let toca=0,ult=[0,0],giro=0;
 $('#esc').addEventListener('touchstart',e=>{const t=e.touches[0];toca=1;ult=[t.clientX,t.clientY]},{passive:true});
 $('#esc').addEventListener('touchmove',e=>{const t=e.touches[0],dx=(t.clientX-ult[0])/innerWidth,dy=(t.clientY-ult[1])/innerHeight;ult=[t.clientX,t.clientY];rat=[lim(rat[0]+dx*2.6,-1.3,1.3),lim(rat[1]+dy*4,-1.4,1.4)];giro+=dx*2.4},{passive:true});
 for(const n of['touchend','touchcancel'])$('#esc').addEventListener(n,()=>{toca=0;rat=[0,0]},{passive:true});
-function medir(){$('#servicios').style.top=paso()*4.1+80+'px';W=$('#esc').clientWidth;H=$('#esc').clientHeight;chico=H>W&&W<=1100;D=Math.min(devicePixelRatio||1,2);if(cv.width!=Math.floor(W*D)||cv.height!=Math.floor(H*D)){cv.width=W*D;cv.height=H*D}
+function medir(){$('#servicios').style.top=paso()*4.15+80+'px';W=$('#esc').clientWidth;H=$('#esc').clientHeight;chico=H>W&&W<=1100;D=Math.min(devicePixelRatio||1,2);if(cv.width!=Math.floor(W*D)||cv.height!=Math.floor(H*D)){cv.width=W*D;cv.height=H*D}
  if(chico){g=[W/2,H*(H<700?.25:.29),Math.min(W*.9,H*(H<700?.47:.6))];m=[W/2,H*.31,Math.min(W*.46,H*.27)];k3=[W/2,H*.3,Math.min(W*.36,H*.3)]}
  else{g=[W*.735,H*.53,Math.min(W*.46,H*1.15)];m=[W*.74,H*.52,Math.min(W*.27,H*.44)];k3=[W*.745,H*.5,Math.min(W*.19,H*.42)]}
  art=chico?(H<700?[W/2,H*.225,Math.min(W*.96,H*.41)]:[W/2,H*.27,Math.min(W*.96,H*.52)]):[W*.735,H*.47,Math.min(W*.5,H*.98)];
@@ -169,12 +169,12 @@ const usarS=(t,k,q)=>{gl.useProgram(ps);const x=ps.u,A=FO[Math.max(0,k-1)],B=FO[
  gl.uniform1f(x.Q,q);gl.uniform1f(x.T,t);gl.uniform1f(x.D,D);gl.uniform1f(x.Z,k?0:1);gl.uniform2f(x.R,cv.width,cv.height);gl.uniform2f(x.X,rs[0],rs[1]);gl.uniform3fv(x.K,k3.map(v=>v*D));gl.uniform3fv(x.C,art.map(v=>v*D))};
 // Fondos oscuros, uno por paso
 const FON=[[15,23,34],[21,24,15],[30,19,16],[31,15,18],[12,20,32],[20,24,14],[14,27,36]],NS=FON.length;
-const paso=()=>($('#inicio').offsetHeight-innerHeight)/10.95;
-$('#guia').onclick=e=>{const b=e.target.closest('button');if(b)scrollTo({top:paso()*(3.4+1.05*[...b.parentNode.children].indexOf(b)+.75),behavior:quieto?'auto':'smooth'})};
+const paso=()=>($('#inicio').offsetHeight-$('#esc').clientHeight)/10.95;
+$('#guia').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=[...b.parentNode.children].indexOf(b);if(mTac.matches)ve(n+3);else scrollTo({top:paso()*(3.4+1.05*n+.75),behavior:quieto?'auto':'smooth'})};
 const pasos=$$('.paso');let t0=0,sig=-1;
 function pinta(t){
  const y=scrollY,vh=innerHeight,s=$('#inicio'),pu=paso(),av=lim(y/pu/3.4);
- let obj=suave(.1,.4,av)+suave(.58,.88,av);for(let k=0;k<NS;k++)obj+=suave(0,.6,y/pu-3.4-k*1.05);sig=sig<0?obj:sig+(obj-sig)*(quieto?1:tactil?.2:.14);const P=sig;
+ let obj=suave(.1,.4,av)+suave(.58,.88,av);for(let k=0;k<NS;k++)obj+=suave(0,.6,y/pu-3.4-k*1.05);sig=sig<0?obj:sig+(obj-sig)*(quieto?1:tactil?.17:.14);const P=sig;
  const os=suave(.25,.7,P)*(1-suave(1.3,1.75,P)),neg=suave(2.05,2.5,P);
  // cabecera
  const c=$('#cab'),fin=y>s.offsetHeight-80;
@@ -200,7 +200,33 @@ let guarda='';try{guarda=localStorage.getItem('ft-idioma')||''}catch{}
 const pide=new URLSearchParams(location.search).get('lang')||guarda||(navigator.languages||[navigator.language]).map(x=>x.slice(0,2).toLowerCase()).find(x=>LENG.includes(x))||'en';
 const inicia=d=>{if(d&&d.E)Object.assign(E,d.E);idioma(d&&d.L||(LENG.includes(pide)?pide:'es'));
  const ciclo=n=>{t0=t0||n;pinta((n-t0)/1000);if(!window.PRUEBA)requestAnimationFrame(ciclo)};requestAnimationFrame(ciclo)};
-addEventListener('resize',medir);window.PINTA=pinta;
+addEventListener('resize',()=>{medir();recoloca()});window.PINTA=pinta;
+
+/* ---------- Pantallas táctiles: un gesto, una pantalla ----------
+   La escena sigue al dedo y, al soltar, pasa a la siguiente o vuelve. Da igual la fuerza: nunca salta más de una.
+   Pasada la portada, el scroll es el normal. */
+const PARA=[0,1.66,3.2,...FON.map((_,k)=>3.4+k*1.05+.75)],TIEMPO=780,mTac=matchMedia('(pointer:coarse),(orientation:portrait) and (max-width:1100px)');
+const fin=()=>$('#inicio').offsetHeight,sitio=i=>i>=PARA.length?fin():Math.round(paso()*PARA[i]);
+let ind=0,anim=0,gesto=null,pulsa=0,antes=scrollY,reposo=0,ancho=innerWidth;
+const cerca=y=>{let m=0;for(let i=1;i<=PARA.length;i++)if(Math.abs(sitio(i)-y)<Math.abs(sitio(m)-y))m=i;return m};
+function ve(i){ind=lim(i,0,PARA.length);cancelAnimationFrame(anim);const a=scrollY,b=sitio(ind),t0=performance.now(),du=quieto?1:TIEMPO*lim(Math.abs(b-a)/(innerHeight*.6),.55,1);
+ const f=n=>{const t=lim((n-t0)/du),e=1-(1-t)**3;scrollTo(0,a+(b-a)*e);anim=t<1?requestAnimationFrame(f):0};anim=requestAnimationFrame(f)}
+const recoloca=()=>{if(mTac.matches&&innerWidth!=ancho&&scrollY<fin()-4)scrollTo(0,sitio(ind));ancho=innerWidth};
+const es=$('#esc');
+es.addEventListener('touchstart',e=>{if(!mTac.matches||e.touches.length>1){gesto=null;return}
+ const t=e.touches[0];if(!anim)ind=cerca(scrollY);gesto={x:t.clientX,y:t.clientY,u:t.clientY,n:e.timeStamp,v:0,s:scrollY,on:0}},{passive:true});
+es.addEventListener('touchmove',e=>{const g=gesto;if(!g||e.touches.length>1)return;const t=e.touches[0],dy=g.y-t.clientY;
+ if(!g.on){if(Math.abs(dy)<9||Math.abs(dy)<Math.abs(g.x-t.clientX)*1.1)return;g.on=1;cancelAnimationFrame(anim);anim=0;g.s=scrollY}
+ if(e.cancelable)e.preventDefault();
+ const dt=Math.max(1,e.timeStamp-g.n);g.v=g.v*.6+(g.u-t.clientY)/dt*.4;g.u=t.clientY;g.n=e.timeStamp;
+ const d=sitio(lim(ind+(dy>0?1:-1),0,PARA.length)),k=lim(Math.abs(dy)/(innerHeight*.75));scrollTo(0,g.s+(d-g.s)*k*.8)},{passive:false});
+const suelta=()=>{const g=gesto;gesto=null;if(!g||!g.on)return;const dy=g.y-g.u,h=innerHeight;
+ ve(ind+((Math.abs(dy)>h*.09||Math.abs(g.v)>.3)&&dy*g.v>=-.02*h?Math.sign(dy):0))};
+es.addEventListener('touchend',suelta);es.addEventListener('touchcancel',suelta);
+addEventListener('touchstart',()=>pulsa=1,{passive:true});for(const n of['touchend','touchcancel'])addEventListener(n,e=>{pulsa=e.touches.length;asienta()},{passive:true});
+// Si se llega a la portada desde abajo, o se queda a medias, se coloca en la pantalla más cercana
+function asienta(){clearTimeout(reposo);reposo=setTimeout(()=>{if(mTac.matches&&!anim&&!gesto&&!pulsa&&scrollY<fin()-4){const i=cerca(scrollY);if(Math.abs(sitio(i)-scrollY)>3)ve(i)}},150)}
+addEventListener('scroll',()=>{const y=scrollY,f=fin();if(mTac.matches&&!anim&&!gesto){if(!pulsa&&antes>=f-4&&y<f-4&&antes-y<innerHeight)ve(PARA.length-1);else asienta()}antes=y},{passive:true});
 window.claude?.hot?.snapshot(()=>({E,L}));
 window.claude?.hot?.ready?window.claude.hot.ready(inicia):inicia(window.claude?.hot?.data);
 }
