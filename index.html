@@ -6,6 +6,15 @@
 <meta name="description" content="Estrategia comercial y comercio internacional. Ayudo a empresas a crecer, desde grandes cuentas hasta mercados internacionales, y a importadores a encontrar el producto español que su mercado pide.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://www.fttradesolutions.com/">
+<link rel="alternate" hreflang="es" href="https://www.fttradesolutions.com/">
+<link rel="alternate" hreflang="en" href="https://www.fttradesolutions.com/?lang=en">
+<link rel="alternate" hreflang="fr" href="https://www.fttradesolutions.com/?lang=fr">
+<link rel="alternate" hreflang="it" href="https://www.fttradesolutions.com/?lang=it">
+<link rel="alternate" hreflang="pt" href="https://www.fttradesolutions.com/?lang=pt">
+<link rel="alternate" hreflang="zh" href="https://www.fttradesolutions.com/?lang=zh">
+<link rel="alternate" hreflang="ko" href="https://www.fttradesolutions.com/?lang=ko">
+<link rel="alternate" hreflang="ar" href="https://www.fttradesolutions.com/?lang=ar">
+<link rel="alternate" hreflang="x-default" href="https://www.fttradesolutions.com/">
 <link rel="icon" href="/img/icono.png">
 <link rel="apple-touch-icon" href="/img/icono.png">
 <meta name="theme-color" content="#0F1722">
@@ -31,6 +40,16 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 .b{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid currentColor;background:none;cursor:pointer;transition:background .25s,color .25s}
 .b.l{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
 @media(hover:hover){.b:hover{background:var(--postres);border-color:var(--postres);color:var(--papel)}}
+@font-face{font-family:"Naskh FT";font-weight:600;font-display:swap;src:url(/fuentes/arabe-titulos.woff2) format("woff2");unicode-range:U+600-6FF,U+750-77F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Arabe FT";font-weight:400;font-display:swap;src:url(/fuentes/arabe-texto.woff2) format("woff2");unicode-range:U+600-6FF,U+750-77F,U+FB50-FDFF,U+FE70-FEFF}
+:lang(ar){letter-spacing:0!important}html:lang(ar) body,html:lang(ar) button,html:lang(ar) input{font-family:Montserrat,"Arabe FT",Tahoma,sans-serif}
+html:lang(ar) :is(h1,h2,h3,.q,.lado,.rol button){font-family:"Cormorant Garamond","Naskh FT",serif!important;line-height:1.35!important}
+html:lang(zh) body,html:lang(zh) button,html:lang(zh) input{font-family:Montserrat,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+html:lang(zh) :is(h1,h2,h3,.q,.lado,.rol button){font-family:"Cormorant Garamond","Noto Serif SC","Songti SC","STSong",SimSun,serif!important;line-height:1.25!important;letter-spacing:0}
+html:lang(ko) body,html:lang(ko) button,html:lang(ko) input{font-family:Montserrat,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all}
+html:lang(ko) :is(h1,h2,h3,.q,.lado,.rol button){font-family:"Cormorant Garamond","Noto Serif KR","AppleMyungjo",Batang,serif!important;line-height:1.25!important;letter-spacing:0}
+html:is(:lang(zh),:lang(ko),:lang(ar)) .paso h2{font-size:clamp(28px,min(4.2vw,8vh),66px)}html:is(:lang(zh),:lang(ko),:lang(ar)) .mani .q{font-size:clamp(38px,6vw,96px)}
+html:is(:lang(zh),:lang(ko),:lang(ar)) .esc .paso h1{line-height:.96!important}#msg{white-space:pre-line;unicode-bidi:plaintext}address a,h1{unicode-bidi:isolate}[dir=rtl] h1{direction:ltr;text-align:right}[dir=rtl] address a{direction:ltr;justify-content:flex-end}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -40,15 +59,15 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 .cab{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;gap:32px;padding:16px var(--m);color:var(--tinta);transition:color .35s,background .35s}
 .cab.cl{color:var(--papel)}.cab.fo{background:var(--papel)}
 .firma{width:158px;aspect-ratio:700/160;background:currentColor;-webkit-mask:url(/img/firma.png) center/contain no-repeat;mask:url(/img/firma.png) center/contain no-repeat;flex:none}
-.cab nav{display:flex;gap:28px;margin-left:auto;font-size:14px;font-weight:500}
+.cab nav{display:flex;gap:28px;margin-inline-start:auto;font-size:14px;font-weight:500}
 .cab nav a{text-decoration:none;padding:12px 0}.cab nav a:hover{text-decoration:underline;text-underline-offset:6px}
-.idi{display:flex}.idi button{background:none;border:0;min-width:40px;min-height:44px;cursor:pointer;font-size:14px;font-weight:500;opacity:.6}.idi [aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px}
-@media(max-width:860px){.cab nav{display:none}.idi{margin-left:auto}.cab{padding-block:10px}}
+#idi{background:none;color:inherit;border:1px solid;border-radius:0;height:44px;padding:0 10px;font:500 14px Montserrat,'Noto Sans SC','Microsoft YaHei','Malgun Gothic',Tahoma,sans-serif;cursor:pointer}#idi option{color:#0F1722;background:#FFFEFA}
+@media(max-width:860px){.cab nav{display:none}#idi{margin-inline-start:auto}.cab{padding-block:10px}}
 </style>
 <header class="cab" id="cab">
   <a class="firma" href="#inicio" aria-label="Fernando Tobía Trade & Solutions"></a>
   <nav><a href="#servicios" data-t="n1">Qué ofrezco</a><a href="#metodo" data-t="n2">Cómo trabajo</a><a href="#contacto" data-t="n3">Contacto</a></nav>
-  <div class="idi"><button data-l="es" aria-pressed="true">ES</button><button data-l="en" aria-pressed="false">EN</button></div>
+  <select id="idi" aria-label="Idioma · Language"><option value="es">Español</option><option value="en">English</option><option value="fr">Français</option><option value="it">Italiano</option><option value="pt">Português</option><option value="zh">中文</option><option value="ko">한국어</option><option value="ar">العربية</option></select>
 </header>
 
 <style>
@@ -58,19 +77,19 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 .paso .no{margin:0 0 18px;font-weight:600;font-size:16px}
 .paso ul{list-style:none;margin:28px 0 0;padding:0;max-width:480px}.paso li{padding:11px 0;border-top:1px solid #f5f1e83d}
 .guia{position:absolute;left:var(--m);right:var(--m);bottom:22px;display:flex;gap:14px;opacity:0;visibility:hidden;color:var(--papel)}
-.guia button{flex:1;text-align:left;background:none;border:0;padding:14px 0 6px;min-height:44px;font-size:13px;line-height:1.3;font-weight:500;cursor:pointer;opacity:.62;position:relative}
-.guia button::before,.guia button::after{content:"";position:absolute;left:0;top:0;height:1px;width:100%;background:#f5f1e84d}.guia button::after{height:2px;background:var(--papel);transform:scaleX(var(--p,0));transform-origin:left}
+.guia button{flex:1;text-align:start;background:none;border:0;padding:14px 0 6px;min-height:44px;font-size:13px;line-height:1.3;font-weight:500;cursor:pointer;opacity:.62;position:relative}
+.guia button::before,.guia button::after{content:"";position:absolute;left:0;top:0;height:1px;width:100%;background:#f5f1e84d}.guia button::after{height:2px;background:var(--papel);transform:scaleX(var(--p,0));transform-origin:left}[dir=rtl] .guia button::after{transform-origin:right}
 .guia [aria-current=true]{opacity:1}
 .esc{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--papel)}
 .esc canvas{position:absolute;inset:0;width:100%;height:100%}
-.paso{position:absolute;left:var(--m);width:min(46vw,680px);top:50%;transform:translateY(-50%);opacity:0;visibility:hidden}
+.paso{position:absolute;inset-inline-start:var(--m);width:min(46vw,680px);top:50%;transform:translateY(-50%);opacity:0;visibility:hidden}
 .paso:first-of-type{opacity:1;visibility:visible}
 .paso h1,.paso h2{font-size:clamp(44px,6.6vw,108px);line-height:.94}
 .paso h1 span{display:block}
 .paso p{margin-top:26px;max-width:46ch;font-size:clamp(16px,1.25vw,19px)}
 .paso .bs{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .lado{position:absolute;font:600 clamp(20px,2vw,32px)/1.1 "Cormorant Garamond",Georgia,serif;opacity:0;transform:translate(-50%,-50%);text-align:center;width:9em}
-@media(orientation:portrait) and (max-width:1100px){.paso h1 span{display:inline}.paso{width:auto;right:var(--m);top:auto;bottom:max(26px,4svh);transform:none}.paso h1,.paso h2{font-size:clamp(40px,11.5vw,72px)}.paso p{margin-top:16px}.paso .bs{margin-top:20px}.paso .b{padding:0 18px}.paso.os h2{font-size:clamp(32px,9.4vw,60px)}.paso .no{margin-bottom:10px;font-size:15px}.paso ul{margin-top:16px}.paso li{padding:7px 0;font-size:15px}.guia{display:none}}
+@media(orientation:portrait) and (max-width:1100px){.paso h1 span{display:inline}.paso{width:auto;inset-inline-end:var(--m);top:auto;bottom:max(26px,4svh);transform:none}.paso h1,.paso h2{font-size:clamp(40px,11.5vw,72px)}.paso p{margin-top:16px}.paso .bs{margin-top:20px}.paso .b{padding:0 18px}.paso.os h2{font-size:clamp(32px,9.4vw,60px)}.paso .no{margin-bottom:10px;font-size:15px}.paso ul{margin-top:16px}.paso li{padding:7px 0;font-size:15px}.guia{display:none}}
 @media(orientation:portrait) and (max-width:1100px) and (min-width:700px){.paso{bottom:7svh}.paso h1,.paso h2,.paso.os h2{font-size:clamp(56px,7.6vw,80px)}.paso p{font-size:19px}.paso li{font-size:17px;padding:11px 0}}
 @media(orientation:portrait) and (max-width:1100px) and (max-height:700px){.paso h1,.paso h2,.paso.os h2{font-size:29px}.paso p{font-size:15px;line-height:1.45}.paso li{font-size:14px;padding:5px 0;line-height:1.4}.paso .bs{margin-top:12px}.paso .no{font-size:14px;line-height:1.35}}
 @media(orientation:landscape) and (max-height:520px){.paso{top:54%}.paso h1,.paso h2,.paso.os h2{font-size:clamp(26px,3.7vw,36px)}.paso p{font-size:14px;line-height:1.45;margin-top:10px}.paso .no{font-size:13px;margin:0 0 6px}.paso ul{margin-top:10px}.paso li{font-size:13px;padding:4px 0;line-height:1.4}.paso .bs{margin-top:12px}.paso .b{min-height:44px;padding:0 16px;font-size:14px}.guia{display:none}}
@@ -111,11 +130,11 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 #metodo{background:var(--tinta);color:var(--papel);padding:clamp(80px,13vh,150px) var(--m)}
 .met{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,7vw,120px);max-width:1500px;margin:auto}
 .met .fijo{position:sticky;top:110px;align-self:start}.met .fijo p{margin-top:24px;max-width:38ch}
-.met ol{list-style:none;margin:0;padding:0 0 0 36px;position:relative}
-.met ol::before,.met ol::after{content:"";position:absolute;left:0;top:0;width:2px;height:100%;background:#f5f1e840}.met ol::after{background:var(--papel);transform:scaleY(var(--p,0));transform-origin:top}
+.met ol{list-style:none;margin:0;padding:0;padding-inline-start:36px;position:relative}
+.met ol::before,.met ol::after{content:"";position:absolute;inset-inline-start:0;top:0;width:2px;height:100%;background:#f5f1e840}.met ol::after{background:var(--papel);transform:scaleY(var(--p,0));transform-origin:top}
 .met li{padding:0 0 clamp(56px,11vh,110px)}.met li:last-child{padding-bottom:8px}
 .met h3{font-size:clamp(32px,3.7vw,58px)}.met li p{margin-top:16px;max-width:52ch}.met b{font-weight:600}
-@media(max-width:860px){.met{grid-template-columns:1fr}.met .fijo{position:static}.met ol{padding-left:24px}}
+@media(max-width:860px){.met{grid-template-columns:1fr}.met .fijo{position:static}.met ol{padding-inline-start:24px}}
 </style>
 <section class="mani" id="mani">
   <p class="n" data-t="m1">Lo normal es preguntar qué se está haciendo mal. Yo prefiero otra pregunta.</p>
@@ -138,7 +157,7 @@ fieldset{border:0;margin:0 0 30px;padding:0}legend,.et{font-weight:600;padding:0
 .ch button{min-height:48px;padding:0 20px;border:1px solid var(--tinta);background:none;cursor:pointer;font-weight:500;font-size:15px}
 .ch [aria-pressed=true]{background:var(--c,var(--tinta));border-color:var(--c,var(--tinta));color:var(--papel)}
 .ch[data-k=obj]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.ch[data-k=obj] button{grid-column:span 2;padding:10px 12px;line-height:1.3}.ch[data-k=obj] button:nth-child(3){grid-column:2/span 2}
-.rol{display:flex;gap:20px;margin-bottom:34px;border-bottom:1px solid var(--tinta)}.rol button{flex:1;text-align:left;background:none;border:0;padding:0 0 16px;font:600 clamp(24px,2.6vw,38px)/1.1 "Cormorant Garamond",Georgia,serif;cursor:pointer;opacity:.5;box-shadow:none}.rol [aria-pressed=true]{opacity:1;box-shadow:0 4px 0 var(--postres)}
+.rol{display:flex;gap:20px;margin-bottom:34px;border-bottom:1px solid var(--tinta)}.rol button{flex:1;text-align:start;background:none;border:0;padding:0 0 16px;font:600 clamp(24px,2.6vw,38px)/1.1 "Cormorant Garamond",Georgia,serif;cursor:pointer;opacity:.5;box-shadow:none}.rol [aria-pressed=true]{opacity:1;box-shadow:0 4px 0 var(--postres)}
 .con input{width:100%;height:54px;border:0;border-bottom:1px solid var(--tinta);background:none;font-size:17px;padding:0}
 .con input::placeholder{color:#5f6878}
 .ob{color:var(--postres)}.op{font-weight:400;color:var(--gris)}.er{margin-top:10px;font-size:15px;font-weight:500;color:var(--postres)}.con [aria-invalid=true]{border-bottom:2px solid var(--postres)}.nota{font-size:14px;color:var(--gris);margin-bottom:28px}#av{color:var(--postres);font-weight:500;font-size:15px;min-height:1.6em;margin-top:14px}
@@ -155,7 +174,7 @@ fieldset{border:0;margin:0 0 30px;padding:0}legend,.et{font-weight:600;padding:0
     <div id="fc"></div>
   </div>
   <div class="carta"><span class="et" data-t="c3">Tu mensaje, listo para enviar</span><p class="q" id="msg" aria-live="polite"></p>
-    <div class="bs"><a class="b l" id="bw" target="_blank" rel="noopener"><img src="/img/wa.svg" alt=""><span data-t="c4">Abrir WhatsApp</span></a><a class="b" id="bm" data-t="c5">Abrir correo</a><button class="b" id="bc" data-t="c6">Copiar</button></div><p id="av" role="status"></p></div></div>
+    <div class="bs"><a class="b l" id="bw" target="_blank" rel="noopener"><img src="/img/wa.svg" alt=""><span data-t="c4">Abrir WhatsApp</span></a><a class="b" id="bm" data-t="c5">Abrir correo</a><button class="b" id="bc" data-t="c6">Copiar</button></div><p id="av" role="status"></p><p class="nota" style="margin:14px 0 0" data-t="c8">Responsable: Fernando Tobía. Uso tus datos para responderte y atender tu petición. Puedes pedirme acceder a ellos, corregirlos o borrarlos. <a href="/privacidad.html">Política de privacidad</a></p></div></div>
 </section>
 </main>
 
@@ -164,14 +183,17 @@ footer{background:var(--calido);position:relative}
 .pie{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(28px,6vw,100px);padding:60px var(--m);max-width:1660px;margin:auto}
 .pie .peg{width:clamp(210px,20vw,300px)}.pie .q{font-size:clamp(30px,3.4vw,54px)}
 .pie address{font-style:normal;display:grid;gap:4px}.pie address a{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-weight:500}.pie address a:hover{text-decoration:underline}.pie address img{width:20px}
+.leg{max-width:1660px;margin:auto;padding:0 var(--m) 22px;font-size:14px}.leg a{display:inline-block;padding:11px 0;margin-inline-end:26px}
 .cinco{display:flex;height:12px}.cinco i{flex:1}
 @media(max-width:860px){.pie{grid-template-columns:1fr;justify-items:start;padding-block:40px}}
 </style>
 <footer><div class="pie"><img class="peg" src="/img/logo.png" alt="Logo de Fernando Tobía Trade & Solutions" loading="lazy">
   <p class="q"><span lang="en">Connecting markets.</span><br><span lang="es">Creando crecimiento.</span></p>
   <address><a href="https://wa.me/34680210529" target="_blank" rel="noopener"><img src="/img/wa.svg" alt="WhatsApp">+34 680 210 529</a><a href="mailto:ftobia@fttradesolutions.com">ftobia@fttradesolutions.com</a><a href="https://www.linkedin.com/in/fernandotobia/" target="_blank" rel="noopener">LinkedIn</a></address></div>
+  <div class="leg"><a href="/aviso-legal.html" data-t="l1">Aviso legal</a><a href="/privacidad.html" data-t="l2">Política de privacidad</a></div>
   <div class="cinco"><i style="background:var(--dulces)"></i><i style="background:var(--postres)"></i><i style="background:var(--embutidos)"></i><i style="background:var(--vinos)"></i><i style="background:var(--licores)"></i></div></footer>
 
+<script vite-ignore src="/idiomas.js"></script>
 <script vite-ignore src="/familias.js"></script>
 <script vite-ignore src="/puntos.js"></script>
 <script vite-ignore src="/pictos.js"></script>

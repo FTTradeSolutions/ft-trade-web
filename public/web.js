@@ -4,32 +4,10 @@ const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),suave=(a,b,v)=>{const t=lim((v-
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- Textos ---------- */
-const EN={n1:'What I offer',n2:'How I work',n3:'Contact',
-h1p:'Commercial strategy and international trade. I help companies grow, and customers around the world find what their market is asking for.',cta1:'I want to grow my sales',cta2:'I’m looking for products',
-h2:'Which market would you like to be in a year from now?',h2p:'Some products are looking for a market, and some markets are looking for a product. My work runs in both directions.',
-h3:'What if producer and buyer both spoke to the same person?',h3p:'The buyer finds what their market is asking for. The company grows and meets its goals. And it starts again.',la:'Who makes it',lb:'Who buys it',
-p1a:'For importers, distributors and retail chains',p1b:'What are your customers asking for that you can’t find today?',p1c:'Spanish products sourced for your market',p1d:'Samples, technical sheets and prices coordinated for you',p1e:'One point of contact from start to finish',p1f:'Tell me what you need',
-p2a:'For companies that want to grow',p2b:'How far do you want to go?',p2c:'Commercial strategy with measurable goals',p2d:'Representation with key accounts',p2e:'Opening international markets',p2f:'Tell me your goal',
-
-g1:'For companies',g2:'For buyers',
-s0a:"Commercial strategy",s0b:"What goal would you like to reach this year?",s0c:"We set priorities together: product, price, channel and market, with goals you can measure.",g3:"Commercial strategy",
-s1a:"Growth",s1b:"What makes a customer order again?",s1c:"Every account followed up, new opportunities, and results measured against the goal.",g4:"Growth",
-s2a:"International markets",s2b:"Which country do you have in mind?",s2c:"Market selection, a search for importers and distributors, and presence at trade fairs.",g5:"International markets",
-s3a:"Product sourcing",s3b:"What does your market need that it doesn’t have yet?",s3c:"For buyers: I look for the Spanish product that suits you and coordinate samples, technical sheets and prices.",g6:"Product sourcing",
-s4a:"Key accounts",s4b:"Which shelf would you like to be on?",s4c:"I prepare the proposal, reach the person who decides and stay with you through the negotiation.",g7:"Key accounts",
-c7:'Fields marked * are needed to send your message.',
-m1:'Most people ask what is going wrong. I prefer a different question.',m2:'Where is your greatest potential?',
-t0:'Where shall we start?',t0p:'I work by asking. Each stage opens with a question and closes with a decision of yours.',
-t1:'Where are you today, and what would you like to change?',t1p:'<b>Commercial diagnosis.</b> Product, price, capacity, current customers and goals.',
-t2:'Which customers are right for you, and which aren’t?',t2p:'<b>Strategy.</b> Markets, channels and accounts in order of priority, with goals you can measure.',
-t3:'What does that person need to see to decide?',t3p:'<b>Connection.</b> Direct contact, trade fairs, samples, technical sheets and prices, until both sides are at the table.',
-t4:'What do we repeat, and what do we change?',t4p:'<b>Growth.</b> Results tracked against the goal, and an agreed next step.',
-c0:'What would you like to achieve?',c1:'I’m looking for products',c2:'I want to grow my sales',c3:'Your message, ready to send',c4:'Open WhatsApp',c5:'Open email',c6:'Copy'};
 const ES={};$$('[data-t]').forEach(e=>ES[e.dataset.t]=e.innerHTML);
-const U={es:{fam:[...FAMILIAS.map(f=>f.es),'Otro producto'],can:['Importación','Distribución','Gran distribución / Retail','Horeca','Tienda especializada'],obj:['Grandes cuentas en España','Exportar por primera vez','Más mercados internacionales','Ordenar mi estrategia comercial','Un poco de todo'],
- l1:'¿Qué familias te interesan?',l2:'¿Cuál es tu canal?',l3:'¿Para qué mercado?',e3:'País o zona',l4:'¿Qué produces?',e4:'Tu producto',l5:'¿Cuál es tu objetivo?',l6:'¿Quién eres?',e6:'Nombre y empresa',ok:'Copiado',op:'(opcional)',av:n=>n>1?`Faltan ${n} datos para poder enviarlo.`:'Falta un dato para poder enviarlo.',fa:{fam:'¿Qué familia te interesa? Marca al menos una.',mer:'¿Para qué mercado lo buscas?',yo:'¿Con quién hablo? Tu nombre y tu empresa.',pro:'¿Qué producto haces?',obj:'¿Qué te gustaría conseguir? Marca una opción.'}},
-en:{fam:[...FAMILIAS.map(f=>f.en),'Another product'],can:['Import','Distribution','Retail chains','Horeca','Specialist shop'],obj:['Key accounts in Spain','Exporting for the first time','More international markets','Shaping my commercial strategy','A bit of everything'],
- l1:'Which families interest you?',l2:'What is your channel?',l3:'For which market?',e3:'Country or region',l4:'What do you make?',e4:'Your product',l5:'What is your goal?',l6:'Who are you?',e6:'Name and company',ok:'Copied',op:'(optional)',av:n=>n>1?`${n} details are missing before you can send it.`:'One detail is missing before you can send it.',fa:{fam:'Which family interests you? Choose at least one.',mer:'Which market is it for?',yo:'Who am I speaking with? Your name and company.',pro:'What product do you make?',obj:'What would you like to achieve? Choose one.'}}};
+const LENG=['es','en','fr','it','pt','zh','ko','ar'];
+for(const d of [ES,...Object.values(TXT)]){d.c1=d.cta2;d.c2=d.cta1;[3,4,5,6,7].forEach(n=>d['g'+n]=d[`s${n-3}a`])}
+const U={};for(const l of LENG)U[l]={...FORM[l],fam:[...FAMILIAS.map(f=>f[l]||f.en||f.es),FORM[l].otro],av:n=>n>1?FORM[l].avn.replace('{x}',n):FORM[l].av1};
 
 let L='es';const E={rol:'produzco',fam:[],can:-1,obj:-1,t:{}};
 
@@ -52,21 +30,17 @@ function formulario(){const u=U[L];
  $$('#fc input').forEach(i=>i.value=E.t[i.id]||'');
  $$('#rol button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==E.rol));mensaje();
 }
-function mensaje(){revisa();const u=U[L],v=k=>(E.t['f-'+k]||'').trim(),es=L=='es',min=s=>s.toLowerCase();
- const fam=E.fam.map(i=>min(u.fam[i])),lista=fam.length>1?fam.slice(0,-1).join(', ')+(es?' y ':' and ')+fam.at(-1):fam[0];
- let m=es?'Hola, Fernando. ':'Hello Fernando. ';
- if(v('yo'))m+=es?`Soy ${v('yo')}. `:`I’m ${v('yo')}. `;
- if(E.rol=='compro'){
-  m+=es?`Busco ${lista||'productos españoles'}${v('mer')?' para '+v('mer'):''}. `:`I’m looking for ${lista||'Spanish products'}${v('mer')?' for '+v('mer'):''}. `;
-  if(E.can>=0)m+=es?`Mi canal: ${min(u.can[E.can])}. `:`My channel: ${min(u.can[E.can])}. `;
-  m+=es?'¿Por dónde me recomiendas empezar?':'Where would you suggest I start?';
- }else{
-  if(v('pro'))m+=es?`Producimos ${v('pro')}. `:`We make ${v('pro')}. `;
-  m+=E.obj>=0?(es?`Mi objetivo: ${min(u.obj[E.obj]).replace('españa','España')}. `:`My goal: ${min(u.obj[E.obj]).replace('spain','Spain')}. `):(es?'Quiero crecer en ventas. ':'I want to grow my sales. ');
-  m+=es?'¿Cuándo podemos hablar?':'When could we talk?';
- }
+// En chino, coreano y árabe se añade la versión en inglés, para que Fernando la entienda.
+const redacta=l=>{const u=U[l],m=u.m,v=k=>(E.t['f-'+k]||'').trim(),pon=(t,x,y)=>t.replace('{x}',()=>x).replace('{y}',()=>y);
+ const min=s=>s.toLowerCase().replace(/españa|spain|espagne|spagna|espanha/,x=>x[0].toUpperCase()+x.slice(1)).replace('gdo','GDO').replace('chr','CHR');
+ const fam=E.fam.map(i=>min(u.fam[i])),lista=fam.length>1?fam.slice(0,-1).join(m.c)+m.y+fam.at(-1):fam[0]||m.nada;
+ let t=m.hola+(v('yo')?pon(m.soy,v('yo')):'');
+ if(E.rol=='compro')t+=pon(m.busco,v('mer')?pon(m.para,lista,v('mer')):lista)+(E.can>=0?pon(m.canal,min(u.can[E.can])):'')+m.fin;
+ else t+=(v('pro')?pon(m.hago,v('pro')):'')+(E.obj>=0?pon(m.meta,min(u.obj[E.obj])):m.crecer)+m.fin2;
+ return t};
+function mensaje(){revisa();const m=redacta(L)+(['zh','ko','ar'].includes(L)?'\n\n'+redacta('en'):'');
  $('#msg').textContent=m;$('#bw').href='https://wa.me/34680210529?text='+encodeURIComponent(m);
- $('#bm').href='mailto:ftobia@fttradesolutions.com?subject='+encodeURIComponent(es?'Consulta desde la web':'Enquiry from the website')+'&body='+encodeURIComponent(m);
+ $('#bm').href='mailto:ftobia@fttradesolutions.com?subject='+encodeURIComponent(U[L].m.asunto)+'&body='+encodeURIComponent(m);
 }
 const rol=r=>{E.rol=r;avisado=false;formulario()};
 $('#rol').onclick=e=>{const b=e.target.closest('button');if(b)rol(b.dataset.v)};
@@ -76,15 +50,15 @@ $('#fc').onclick=e=>{const b=e.target.closest('.ch button');if(!b)return;const k
  [...b.parentNode.children].forEach((c,j)=>c.setAttribute('aria-pressed',k=='fam'?E.fam.includes(j):E[k]==j));mensaje()};
 $('#fc').oninput=e=>{E.t[e.target.id]=e.target.value;mensaje()};
 $('#bw').onclick=$('#bm').onclick=puede;
-$('#bc').onclick=async e=>{if(!puede(e))return;try{await navigator.clipboard.writeText($('#msg').textContent);$('#bc').textContent=U[L].ok;setTimeout(()=>$('#bc').textContent=(L=='es'?ES:EN).c6,1800)}catch{getSelection().selectAllChildren($('#msg'))}};
+$('#bc').onclick=async e=>{if(!puede(e))return;try{await navigator.clipboard.writeText($('#msg').textContent);$('#bc').textContent=U[L].ok;setTimeout(()=>$('#bc').textContent=(L=='es'?ES:TXT[L]).c6,1800)}catch{getSelection().selectAllChildren($('#msg'))}};
 
 /* ---------- Idioma ---------- */
-function idioma(l){L=l;document.documentElement.lang=l;const d=l=='es'?ES:EN;
+function idioma(l){L=l;document.documentElement.lang=l;document.documentElement.dir=l=='ar'?'rtl':'ltr';const d=l=='es'?ES:TXT[l];
  $$('[data-t]').forEach(e=>e.innerHTML=d[e.dataset.t]);
- $$('[data-pal]').forEach(e=>e.innerHTML=e.textContent.split(' ').map(p=>`<i>${p}</i>`).join(' '));
- $$('.idi button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));
+ $$('[data-pal]').forEach(e=>e.innerHTML=/ /.test(e.textContent.trim())?e.textContent.split(' ').map(p=>`<i>${p}</i>`).join(' '):[...e.textContent].map(p=>`<i>${p}</i>`).join(''));
+ $('#idi').value=l;
  formulario();medir();try{localStorage.setItem('ft-idioma',l)}catch{}}
-$('.idi').onclick=e=>{const b=e.target.closest('button');if(b)idioma(b.dataset.l)};
+$('#idi').onchange=e=>idioma(e.target.value);
 
 /* ---------- Portada: logo -> mundo -> círculo ---------- */
 const cv=$('#lienzo'),gl=cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false});
@@ -172,8 +146,9 @@ addEventListener('pointermove',e=>{if(e.pointerType=='mouse')rat=[e.clientX/inne
 function medir(){W=$('#esc').clientWidth;H=$('#esc').clientHeight;chico=H>W&&W<=1100;D=Math.min(devicePixelRatio||1,2);cv.width=W*D;cv.height=H*D;
  if(chico){g=[W/2,H*(H<700?.25:.29),Math.min(W*.9,H*(H<700?.47:.6))];m=[W/2,H*.31,Math.min(W*.46,H*.27)];k3=[W/2,H*.3,Math.min(W*.36,H*.3)]}
  else{g=[W*.735,H*.53,Math.min(W*.46,H*1.15)];m=[W*.74,H*.52,Math.min(W*.27,H*.44)];k3=[W*.745,H*.5,Math.min(W*.19,H*.42)]}
- const pon=(e,s)=>{e.style.left=k3[0]+s*k3[2]*.62+'px';e.style.top=k3[1]+k3[2]*.66+'px'};pon($('#la'),-1);pon($('#lb'),1);
- art=chico?(H<700?[W/2,H*.225,Math.min(W*.96,H*.41)]:[W/2,H*.27,Math.min(W*.96,H*.52)]):[W*.735,H*.47,Math.min(W*.5,H*.98)]}
+ art=chico?(H<700?[W/2,H*.225,Math.min(W*.96,H*.41)]:[W/2,H*.27,Math.min(W*.96,H*.52)]):[W*.735,H*.47,Math.min(W*.5,H*.98)];
+ if(!chico&&document.documentElement.dir=='rtl')for(const a of[g,m,k3,art])a[0]=W-a[0];
+ const pon=(e,s)=>{e.style.left=k3[0]+s*k3[2]*.62+'px';e.style.top=k3[1]+k3[2]*.66+'px'};pon($('#la'),-1);pon($('#lb'),1);}
 const usar=(p,t,P,o,e,lon)=>{gl.useProgram(p);p.b.forEach(([b,l,n,ty,no])=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,ty,no,0,0)});
  const x=p.u,s=v=>v.map(q=>q*D);gl.uniform1f(x.P,P);gl.uniform1f(x.T,t);gl.uniform1f(x.D,D);gl.uniform1f(x.H1,e);gl.uniform1f(x.O,o);gl.uniform1f(x.LON,lon);gl.uniform2f(x.R,cv.width,cv.height);gl.uniform3fv(x.G,s(g));gl.uniform3fv(x.M,s(m));gl.uniform3fv(x.K,s(k3))};
 const atrib=(n,b,ty,no)=>{const l=gl.getAttribLocation(ps,n);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,4,ty,no,0,0)};
@@ -207,8 +182,10 @@ function pinta(t){
  const mr=$('.mani .q').getBoundingClientRect(),w=$$('.mani i'),n=lim((vh*.82-mr.top)/(vh*.5))*w.length;w.forEach((e,j)=>e.classList.toggle('on',j<n));
  const fr=$('#fases').getBoundingClientRect();$('#fases').style.setProperty('--p',lim((vh*.62-fr.top)/fr.height));
 }
-let guarda='es';try{guarda=localStorage.getItem('ft-idioma')||'es'}catch{}
-const inicia=d=>{if(d&&d.E)Object.assign(E,d.E);idioma(d&&d.L||(guarda=='en'?'en':'es'));
+// Idioma: el del enlace (?lang=fr), el que eligió antes, o el de su navegador
+let guarda='';try{guarda=localStorage.getItem('ft-idioma')||''}catch{}
+const pide=new URLSearchParams(location.search).get('lang')||guarda||(navigator.languages||[navigator.language]).map(x=>x.slice(0,2).toLowerCase()).find(x=>LENG.includes(x))||'en';
+const inicia=d=>{if(d&&d.E)Object.assign(E,d.E);idioma(d&&d.L||(LENG.includes(pide)?pide:'es'));
  const ciclo=n=>{t0=t0||n;pinta((n-t0)/1000);if(!window.PRUEBA)requestAnimationFrame(ciclo)};requestAnimationFrame(ciclo)};
 addEventListener('resize',medir);window.PINTA=pinta;
 window.claude?.hot?.snapshot(()=>({E,L}));
