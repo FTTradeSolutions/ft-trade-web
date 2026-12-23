@@ -1,6 +1,7 @@
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),suave=(a,b,v)=>{const t=lim((v-a)/(b-a));return t*t*(3-2*t)};
+const tactil=matchMedia('(pointer:coarse)').matches;
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- Textos ---------- */
@@ -143,7 +144,7 @@ if(gl){
 }else{cv.style.cssText='background:url(/img/logo.png) right 6% center/44% auto no-repeat'}
 let g,m,k3,art,rat=[0,0],rs=[0,0];
 addEventListener('pointermove',e=>{if(e.pointerType=='mouse')rat=[e.clientX/innerWidth-.5,e.clientY/innerHeight-.5]});
-function medir(){W=$('#esc').clientWidth;H=$('#esc').clientHeight;chico=H>W&&W<=1100;D=Math.min(devicePixelRatio||1,2);cv.width=W*D;cv.height=H*D;
+function medir(){$('#servicios').style.top=paso()*4.1+80+'px';W=$('#esc').clientWidth;H=$('#esc').clientHeight;chico=H>W&&W<=1100;D=Math.min(devicePixelRatio||1,2);if(cv.width!=Math.floor(W*D)||cv.height!=Math.floor(H*D)){cv.width=W*D;cv.height=H*D}
  if(chico){g=[W/2,H*(H<700?.25:.29),Math.min(W*.9,H*(H<700?.47:.6))];m=[W/2,H*.31,Math.min(W*.46,H*.27)];k3=[W/2,H*.3,Math.min(W*.36,H*.3)]}
  else{g=[W*.735,H*.53,Math.min(W*.46,H*1.15)];m=[W*.74,H*.52,Math.min(W*.27,H*.44)];k3=[W*.745,H*.5,Math.min(W*.19,H*.42)]}
  art=chico?(H<700?[W/2,H*.225,Math.min(W*.96,H*.41)]:[W/2,H*.27,Math.min(W*.96,H*.52)]):[W*.735,H*.47,Math.min(W*.5,H*.98)];
@@ -161,14 +162,14 @@ $('#guia').onclick=e=>{const b=e.target.closest('button');if(b)scrollTo({top:pas
 const pasos=$$('.paso');let t0=0,sig=-1;
 function pinta(t){
  const y=scrollY,vh=innerHeight,s=$('#inicio'),pu=paso(),av=lim(y/pu/3.4);
- let obj=suave(.1,.4,av)+suave(.58,.88,av);for(let k=0;k<NS;k++)obj+=suave(0,.6,y/pu-3.4-k*1.05);sig=sig<0?obj:sig+(obj-sig)*(quieto?1:.14);const P=sig;
+ let obj=suave(.1,.4,av)+suave(.58,.88,av);for(let k=0;k<NS;k++)obj+=suave(0,.6,y/pu-3.4-k*1.05);sig=sig<0?obj:sig+(obj-sig)*(quieto?1:tactil?.2:.14);const P=sig;
  const os=suave(.25,.7,P)*(1-suave(1.3,1.75,P)),neg=suave(2.05,2.5,P);
  // cabecera
  const c=$('#cab'),fin=y>s.offsetHeight-80;
  const osc=!fin&&os+neg>.5;c.classList.toggle('cl',osc);c.classList.toggle('fo',fin&&!osc);c.style.background=osc&&y>s.offsetHeight-vh+4?`rgb(${FON[NS-1]})`:'';
  if(y<s.offsetHeight){
   const kp=lim(Math.ceil(P)-3,0,NS-1),qp=lim(P-2-kp),de=P>3?FON[kp-1]:[245,241,232],u2=P>3?suave(.2,.8,qp):neg;
-  $('#esc').style.background='rgb('+(P>2?de.map((a,i)=>Math.round(a+(FON[kp][i]-a)*u2)):[[245,15],[241,23],[232,34]].map(([a,b])=>Math.round(a+(b-a)*os)))+')';
+  $('#inicio').style.background='rgb('+(P>2?de.map((a,i)=>Math.round(a+(FON[kp][i]-a)*u2)):[[245,15],[241,23],[232,34]].map(([a,b])=>Math.round(a+(b-a)*os)))+')';
   const v=[1-suave(.12,.4,P),suave(.45,.75,P)*(1-suave(1.1,1.35,P)),suave(1.65,1.95,P)*(1-suave(2.06,2.3,P))];for(let k=3;k<3+NS;k++)v[k]=suave(k-.4,k-.1,P)*(k<2+NS?1-suave(k+.08,k+.32,P):1);
   pasos.forEach((e,i)=>{e.style.opacity=v[i];e.style.visibility=v[i]>.01?'visible':'hidden';e.style.color=i==1?'var(--papel)':''});
   $('#la').style.opacity=$('#lb').style.opacity=suave(1.8,2,P)*(1-suave(2.04,2.2,P));
