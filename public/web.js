@@ -75,10 +75,13 @@ if(gl){
  const fragV=`precision mediump float;varying vec4 c;varying vec2 z;void main(){vec2 u=gl_PointCoord-.5;float d=length(u);
   float s=smoothstep(.24,.0,length(u+vec2(.14,.15)));vec3 k=c.rgb*(1.-z.x*.3*smoothstep(.12,.5,d))+z.x*s*(.42+.58*z.y);gl_FragColor=vec4(k,c.a*smoothstep(.5,.36,d));}`;
  const frag=`precision mediump float;varying vec4 c;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(c.rgb,c.a*smoothstep(.5,.32,d));}`;
- pr=prog(COM+`attribute vec4 a;attribute vec4 b;attribute vec4 r;varying vec4 c;varying vec2 z;uniform float O;
+ pr=prog(COM+`attribute vec4 a;attribute vec4 b;attribute vec4 r;varying vec4 c;varying vec2 z;uniform float O;uniform vec2 X;
  void main(){
   float m1=smoothstep(0.,1.,clamp(P*1.7-r.x*.7,0.,1.)),m2=smoothstep(0.,1.,clamp((P-1.)*1.7-r.x*.7,0.,1.));
-  vec2 A=G.xy+(vec2(a.x,a.y)-vec2(.5,.31))*G.z+vec2(sin(T*.9+r.y*6.3),cos(T*.7+r.z*6.3))*.7*D;
+  // balanceo propio, de lado a lado, con algo de volumen
+  vec2 h=vec2(a.x,a.y)-vec2(.5,.31);float hz=.11*(1.-3.2*h.x*h.x)+(b.w>.5?(r.z-.5)*.06+.01:.02),n=sin(T*.62)*.34+X.x*.35,k=sin(T*.43+1.)*.07+X.y*.2;
+  float hx=h.x*cos(n)+hz*sin(n),hd=hz*cos(n)-h.x*sin(n);h=vec2(hx+sin(T*.62)*.012,h.y*cos(k)-hd*sin(k)+sin(T*.9)*.006)*(1.+hd*.32);
+  vec2 A=G.xy+h*G.z+vec2(sin(T*.9+r.y*6.3),cos(T*.7+r.z*6.3))*.7*D;
   float e=clamp(H1*1.9-a.x*.9,0.,1.);A+=(1.-e)*(1.-e)*vec2(r.z-.5,r.w-.5)*G.z*.5;
   float la=(a.z-.5)*3.14159265,lo=(a.w-.5)*6.2831853;
   vec3 s=gira(vec3(cos(la)*sin(lo),sin(la),cos(la)*cos(lo)));vec2 B=M.xy+vec2(s.x,-s.y)*M.z;
@@ -89,12 +92,12 @@ if(gl){
   p+=v*vec2(sin(r.y*20.+T*.3),cos(r.z*20.))*M.z*.28;
   gl_Position=pan(p);
   float w=m1*(1.-m2),fr=smoothstep(-.12,.35,s.z);
-  gl_PointSize=D*mix(mix(b.w>.5?2.5+3.6*r.w*r.w:1.95,2.7+.8*fr,m1),2.7,m2)*(R.x/D<861.?.82:1.);
+  gl_PointSize=D*mix(mix(b.w>.5?1.55+1.25*r.w*r.w:1.7,2.1+.6*fr,m1),2.1,m2)*(R.x/D<861.?.82:1.);
   vec3 cr=vec3(.961,.945,.91),ti=vec3(.059,.09,.133);
   z=vec2(b.w>.5?1.-m1:0.,pow(.5+.5*sin(T*(1.1+r.z*1.7)+r.y*6.3),5.));
-  vec3 vi=b.rgb*(.86+.34*r.x);vec3 co=b.w>.5?mix(vi,vi*1.12+.08,O):mix(ti,cr,O);
+  vec3 vi=clamp(b.rgb*(.78+.36*r.x)+(r.yzw-.5)*.2,0.,1.);vi=mix(vi,vec3(1.,.985,.94),z.x*z.y*.5);vec3 co=b.w>.5?mix(vi,vi*1.12+.08,O):mix(ti,cr,O);
   float z5=r.y;vec3 cz=z5<.2?vec3(.2,.286,.353):z5<.4?vec3(.604,.286,.212):z5<.6?vec3(.431,.184,.169):z5<.8?ti:vec3(.337,.345,.22);
-  co=mix(co,cz,smoothstep(.35,.9,m2));
+  co=mix(mix(co,cr,w*(b.w>.5?.72:0.)),cz,smoothstep(.35,.9,m2));
   c=vec4(co,e*mix(b.w>.5?.96:.92,mix(.07,.95,fr),w));}`,fragV);
  pa=prog(COM+`attribute vec3 s;attribute vec4 i;varying vec4 c;uniform float V;
  void main(){vec3 q=gira(s);gl_Position=pan(M.xy+vec2(q.x,-q.y)*M.z);
@@ -116,7 +119,7 @@ if(gl){
  pa.b=[[buf(new Float32Array(sa)),'s',3,gl.FLOAT,false],[buf(new Float32Array(ia)),'i',4,gl.FLOAT,false]];
  // Servicios: los átomos del infinito siguen viaje y forman cada pictograma
  ps=prog(`precision highp float;uniform float Q,T,D,Z;uniform vec2 R,X;uniform vec3 K,C;attribute vec4 r,a,b,e,h;varying vec4 c;
- vec2 S(vec4 q){float n=sin(T*.35)*.13+X.x*.35,k=cos(T*.27)*.05+X.y*.22;float x=q.x*cos(n)+q.z*sin(n),z=q.z*cos(n)-q.x*sin(n);float y=q.y*cos(k)-z*sin(k);return C.xy+vec2(x,y)*(1.+z*.35)*C.z;}
+ vec2 S(vec4 q){float n=sin(T*.5)*.2+X.x*.35,k=cos(T*.27)*.05+X.y*.22;float x=q.x*cos(n)+q.z*sin(n),z=q.z*cos(n)-q.x*sin(n);float y=q.y*cos(k)-z*sin(k);return C.xy+vec2(x,y)*(1.+z*.35)*C.z;}
  void main(){
   float m=smoothstep(0.,1.,clamp(Q*1.7-r.x*.7,0.,1.)),v=sin(m*3.14159);
   float t=r.y*6.2831853+T*(.16+.05*r.w),q=1.+sin(t)*sin(t),g=(r.z+r.w-1.);
@@ -131,7 +134,7 @@ if(gl){
   vec4 ini=mix(e,vec4(cz,.9),Z),co=mix(ini,h,smoothstep(.0,.8,m));
   float br=.80+.20*sin(p.x/R.x*9.-T*.9+r.x*1.5);
   c=vec4(co.rgb,co.a*mix(br,1.,Z*(1.-m)));c.a*=mix(1.,.16+.3*r.z,pol*en);
-  gl_PointSize=D*mix(mix(mix(1.8,2.7,step(co.a,.9)),2.7,Z*(1.-m)),1.2+2.6*r.x*r.x,pol*en)*(R.x/D<861.?.8:1.);}`,frag);
+  gl_PointSize=D*mix(mix(mix(1.55,2.15,step(co.a,.9)),2.1,Z*(1.-m)),1.2+2.6*r.x*r.x,pol*en)*(R.x/D<861.?.8:1.);}`,frag);
  ps.r=pr.b[2][0];
  {const az=()=>Math.random(),AW=900,AH=610,cx=document.createElement('canvas').getContext('2d',{willReadFrequently:true});cx.canvas.width=AW;cx.canvas.height=AH;
   const muestra=(dib,n)=>{cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,AW,AH);cx.setTransform(1,0,0,1,-680,-10);dib();const d=cx.getImageData(0,0,AW,AH).data,q=[];for(let i=0;i<AW*AH;i++)if(d[i*4+3]>110)q.push(i);
@@ -155,7 +158,7 @@ function medir(){$('#servicios').style.top=paso()*4.1+80+'px';W=$('#esc').client
  if(!chico&&document.documentElement.dir=='rtl')for(const a of[g,m,k3,art])a[0]=W-a[0];
  const pon=(e,s)=>{e.style.left=k3[0]+s*k3[2]*.62+'px';e.style.top=k3[1]+k3[2]*.66+'px'};pon($('#la'),-1);pon($('#lb'),1);}
 const usar=(p,t,P,o,e,lon)=>{gl.useProgram(p);p.b.forEach(([b,l,n,ty,no])=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,ty,no,0,0)});
- const x=p.u,s=v=>v.map(q=>q*D);gl.uniform1f(x.P,P);gl.uniform1f(x.T,t);gl.uniform1f(x.D,D);gl.uniform1f(x.H1,e);gl.uniform1f(x.O,o);gl.uniform1f(x.LON,lon);gl.uniform2f(x.R,cv.width,cv.height);gl.uniform3fv(x.G,s(g));gl.uniform3fv(x.M,s(m));gl.uniform3fv(x.K,s(k3))};
+ const x=p.u,s=v=>v.map(q=>q*D);gl.uniform1f(x.P,P);gl.uniform1f(x.T,t);gl.uniform1f(x.D,D);gl.uniform1f(x.H1,e);gl.uniform1f(x.O,o);gl.uniform1f(x.LON,lon);if(x.X)gl.uniform2f(x.X,rs[0],rs[1]);gl.uniform2f(x.R,cv.width,cv.height);gl.uniform3fv(x.G,s(g));gl.uniform3fv(x.M,s(m));gl.uniform3fv(x.K,s(k3))};
 const atrib=(n,b,ty,no)=>{const l=gl.getAttribLocation(ps,n);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,4,ty,no,0,0)};
 const usarS=(t,k,q)=>{gl.useProgram(ps);const x=ps.u,A=FO[Math.max(0,k-1)],B=FO[k];atrib('r',ps.r,gl.FLOAT,false);atrib('a',A[0],gl.FLOAT,false);atrib('e',A[1],gl.UNSIGNED_BYTE,true);atrib('b',B[0],gl.FLOAT,false);atrib('h',B[1],gl.UNSIGNED_BYTE,true);
  gl.uniform1f(x.Q,q);gl.uniform1f(x.T,t);gl.uniform1f(x.D,D);gl.uniform1f(x.Z,k?0:1);gl.uniform2f(x.R,cv.width,cv.height);gl.uniform2f(x.X,rs[0],rs[1]);gl.uniform3fv(x.K,k3.map(v=>v*D));gl.uniform3fv(x.C,art.map(v=>v*D))};
