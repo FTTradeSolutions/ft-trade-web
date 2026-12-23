@@ -92,10 +92,10 @@ if(gl){
   p+=v*vec2(sin(r.y*20.+T*.3),cos(r.z*20.))*M.z*.28;
   gl_Position=pan(p);
   float w=m1*(1.-m2),fr=smoothstep(-.12,.35,s.z);
-  gl_PointSize=D*mix(mix(b.w>.5?1.55+1.25*r.w*r.w:1.7,2.1+.6*fr,m1),2.1,m2)*(R.x/D<861.?.82:1.);
+  gl_PointSize=D*mix(mix(b.w>.5?1.8+1.15*r.w*r.w:1.7,2.1+.6*fr,m1),2.1,m2)*(R.x/D<861.?.82:1.);
   vec3 cr=vec3(.961,.945,.91),ti=vec3(.059,.09,.133);
   z=vec2(b.w>.5?1.-m1:0.,pow(.5+.5*sin(T*(1.1+r.z*1.7)+r.y*6.3),5.));
-  vec3 vi=clamp(b.rgb*(.78+.36*r.x)+(r.yzw-.5)*.2,0.,1.);vi=mix(vi,vec3(1.,.985,.94),z.x*z.y*.5);vec3 co=b.w>.5?mix(vi,vi*1.12+.08,O):mix(ti,cr,O);
+  vec3 vi=clamp(b.rgb*(.8+.3*r.x)+(r.yzw-.5)*.13,0.,1.);vi=mix(vi,vec3(1.,.985,.94),z.x*z.y*.34);vec3 co=b.w>.5?mix(vi,vi*1.12+.08,O):mix(ti,cr,O);
   float z5=r.y;vec3 cz=z5<.2?vec3(.2,.286,.353):z5<.4?vec3(.604,.286,.212):z5<.6?vec3(.431,.184,.169):z5<.8?ti:vec3(.337,.345,.22);
   co=mix(mix(co,cr,w*(b.w>.5?.72:0.)),cz,smoothstep(.35,.9,m2));
   c=vec4(co,e*mix(b.w>.5?.96:.92,mix(.07,.95,fr),w));}`,fragV);
