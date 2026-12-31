@@ -5,7 +5,8 @@ const tactil=matchMedia('(pointer:coarse)').matches;
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- Textos ---------- */
-const ES={};$$('[data-t]').forEach(e=>ES[e.dataset.t]=e.innerHTML);
+// En /fr/, /zh/... la página ya llega traducida, y el español viene aparte (lo pone vite.config.js)
+const ES=window.TXT_ES||{};if(!window.TXT_ES)$$('[data-t]').forEach(e=>ES[e.dataset.t]=e.innerHTML);
 const LENG=['es','en','fr','it','pt','zh','ko','ar'];
 for(const d of [ES,...Object.values(TXT)]){d.c1=d.cta2;d.c2=d.cta1;[3,4,5,6,7].forEach(n=>d['g'+n]=d[`s${n-3}a`])}
 const U={};for(const l of LENG)U[l]={...FORM[l],fam:[...FAMILIAS.map(f=>f[l]||f.en||f.es),FORM[l].otro],av:n=>n>1?FORM[l].avn.replace('{x}',n):FORM[l].av1};
@@ -43,6 +44,10 @@ function mensaje(){revisa();const m=redacta(L)+(['zh','ko','ar'].includes(L)?'\n
  $('#msg').textContent=m;$('#bw').href='https://wa.me/34680210529?text='+encodeURIComponent(m);
  $('#bm').href='mailto:ftobia@fttradesolutions.com?subject='+encodeURIComponent(U[L].m.asunto)+'&body='+encodeURIComponent(m);
 }
+// Pie de página: WhatsApp y correo se abren con un texto para completar
+function pie(){const m=FORM[L].pie+(['zh','ko','ar'].includes(L)?'\n\n'+FORM.en.pie:'');
+ $('address a[href*="wa.me"]').href='https://wa.me/34680210529?text='+encodeURIComponent(m);
+ $('address a[href^="mailto:"]').href='mailto:ftobia@fttradesolutions.com?subject='+encodeURIComponent(U[L].m.asunto)+'&body='+encodeURIComponent(m)}
 const rol=r=>{E.rol=r;avisado=false;formulario()};
 $('#rol').onclick=e=>{const b=e.target.closest('button');if(b)rol(b.dataset.v)};
 $$('[data-rol]').forEach(a=>a.addEventListener('click',()=>rol(a.dataset.rol)));
@@ -58,8 +63,10 @@ function idioma(l){L=l;document.documentElement.lang=l;document.documentElement.
  $$('[data-t]').forEach(e=>e.innerHTML=d[e.dataset.t]);
  $$('[data-pal]').forEach(e=>e.innerHTML=/ /.test(e.textContent.trim())?e.textContent.split(' ').map(p=>`<i>${p}</i>`).join(' '):[...e.textContent].map(p=>`<i>${p}</i>`).join(''));
  $('#idi').value=l;
- formulario();medir();try{localStorage.setItem('ft-idioma',l)}catch{}}
-$('#idi').onchange=e=>idioma(e.target.value);
+ formulario();pie();medir();try{localStorage.setItem('ft-idioma',l)}catch{}}
+// Cada idioma tiene su dirección: / en español, /fr/ en francés...
+const ruta=l=>l=='es'?'/':'/'+l+'/',barra=l=>{try{history.replaceState(null,'',ruta(l)+location.hash);$('link[rel=canonical]').href='https://www.fttradesolutions.com'+ruta(l)}catch{}};
+$('#idi').onchange=e=>{idioma(e.target.value);barra(L)};
 
 /* ---------- Portada: logo -> mundo -> círculo ---------- */
 const cv=$('#lienzo'),gl=cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false});
@@ -195,9 +202,12 @@ function pinta(t){
  const mr=$('.mani .q').getBoundingClientRect(),w=$$('.mani i'),n=lim((vh*.82-mr.top)/(vh*.5))*w.length;w.forEach((e,j)=>e.classList.toggle('on',j<n));
  const fr=$('#fases').getBoundingClientRect();$('#fases').style.setProperty('--p',lim((vh*.62-fr.top)/fr.height));
 }
-// Idioma: el del enlace (?lang=fr), el que eligió antes, o el de su navegador
+// Idioma: el de la dirección (/fr/ o ?lang=fr) o el que eligió antes. El del navegador lo mira vercel.json, que manda
+// a /fr/?auto=1; así Google, que no dice idioma, ve la portada en español.
 let guarda='';try{guarda=localStorage.getItem('ft-idioma')||''}catch{}
-const pide=new URLSearchParams(location.search).get('lang')||guarda||(navigator.languages||[navigator.language]).map(x=>x.slice(0,2).toLowerCase()).find(x=>LENG.includes(x))||'en';
+const par=new URLSearchParams(location.search),deRuta=(location.pathname.match(/^\/([a-z]{2})(\/|$)/)||[])[1],auto=par.has('auto');
+const pide=[par.get('lang'),auto?guarda:deRuta,deRuta,guarda].find(x=>LENG.includes(x))||'es';
+if(par.has('lang')||auto||pide!=(deRuta||'es'))barra(pide);
 const inicia=d=>{if(d&&d.E)Object.assign(E,d.E);idioma(d&&d.L||(LENG.includes(pide)?pide:'es'));
  const ciclo=n=>{t0=t0||n;pinta((n-t0)/1000);if(!window.PRUEBA)requestAnimationFrame(ciclo)};requestAnimationFrame(ciclo)};
 addEventListener('resize',()=>{medir();recoloca()});window.PINTA=pinta;

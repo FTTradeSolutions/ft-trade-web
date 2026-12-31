@@ -57,6 +57,16 @@ ko:{otro:'기타 제품',can:['수입','유통','대형 유통 / 리테일','호
  m:{hola:'안녕하세요, Fernando 님. ',soy:'저는 {x}입니다. ',busco:'찾는 제품: {x}. ',nada:'스페인 제품',para:'{x}. 시장: {y}',canal:'채널: {x}. ',fin:'어디서부터 시작하면 좋을까요?',hago:'생산 제품: {x}. ',meta:'목표: {x}. ',crecer:'매출을 늘리고 싶습니다. ',fin2:'언제 이야기할 수 있을까요?',y:', ',c:', ',asunto:'웹사이트 문의'}},
 ar:{otro:'منتج آخر',can:['استيراد','توزيع','سلاسل البيع بالتجزئة','فنادق ومطاعم (Horeca)','متجر متخصص'],obj:['كبار العملاء في إسبانيا','التصدير لأول مرة','المزيد من الأسواق الدولية','تنظيم استراتيجيتي التجارية','القليل من كل شيء'],l1:'ما الفئات التي تهمّك؟',l2:'ما قناتك؟',l3:'لأي سوق؟',e3:'البلد أو المنطقة',l4:'ماذا تنتج؟',e4:'منتجك',l5:'ما هدفك؟',l6:'من أنت؟',e6:'الاسم والشركة',ok:'تم النسخ',op:'(اختياري)',av1:'تنقص معلومة واحدة لإرسال الرسالة.',avn:'عدد المعلومات الناقصة لإرسال الرسالة: {x}',fa:{fam:'ما الفئة التي تهمّك؟ اختر واحدة على الأقل.',mer:'لأي سوق تبحث؟',yo:'مع من أتحدث؟ اسمك وشركتك.',pro:'ما المنتج الذي تصنعه؟',obj:'ما الذي تودّ تحقيقه؟ اختر خيارًا.'},
  m:{hola:'مرحبًا Fernando. ',soy:'أنا {x}. ',busco:'أبحث عن: {x}. ',nada:'منتجات إسبانية',para:'{x}. السوق: {y}',canal:'قناتي: {x}. ',fin:'من أين تنصحني أن أبدأ؟',hago:'ننتج: {x}. ',meta:'هدفي: {x}. ',crecer:'أريد زيادة مبيعاتي. ',fin2:'متى يمكننا أن نتحدث؟',y:' و',c:'، ',asunto:'استفسار من الموقع'}}};
+// Texto ya escrito del WhatsApp y el correo del pie. Quien escribe rellena o borra los huecos.
+for(const[l,t]of Object.entries({
+es:'Hola, Fernando. Soy ___, de ___. Te escribo desde tu web porque busco ___.',
+en:'Hello Fernando. I’m ___, from ___. I’m writing from your website because I’m looking for ___.',
+fr:'Bonjour Fernando. Je suis ___, de ___. Je vous écris depuis votre site web car je cherche ___.',
+it:'Ciao Fernando. Sono ___, di ___. Ti scrivo dal tuo sito web perché cerco ___.',
+pt:'Olá, Fernando. Sou ___, de ___. Escrevo-lhe a partir do seu site porque procuro ___.',
+zh:'Fernando，您好！我是 ___，来自 ___。我通过您的网站联系您，因为我在寻找 ___。',
+ko:'안녕하세요, Fernando 님. 저는 ___ 소속 ___입니다. 웹사이트를 보고 연락드립니다. 찾는 제품: ___.',
+ar:'مرحبًا Fernando. أنا ___ من ___. أكتب إليك من موقعك لأنني أبحث عن ___.'}))FORM[l].pie=t;
 // Francés: espacio fijo antes de ? : para que el signo no salte de línea
 const nb=o=>{for(const k in o)typeof o[k]=='string'?o[k]=o[k].replace(/ ([?:!])/g,'\u00a0$1'):nb(o[k])};nb(TXT.fr);nb(FORM.fr);
 }
